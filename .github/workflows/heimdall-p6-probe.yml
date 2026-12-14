@@ -1,0 +1,12 @@
+name: Heimdall P6 OIDC acceptance probe
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+jobs:
+  probe:
+    if: github.event.pull_request.head.repo.id == github.event.repository.id
+    uses: ./.github/workflows/heimdall-p6-probe-reusable.yml
