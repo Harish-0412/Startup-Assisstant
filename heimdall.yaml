@@ -1,24 +1,2 @@
 version: 1
-services:
-  web:
-    build: {context: p6-test, dockerfile: Dockerfile}
-    port: 8080
-    public: true
-    health:
-      path: /
-resetCheck:
-  service: web
-  command: grep -q Heimdall /srv/index.html
-  timeout: 1m
-scenarios:
-  - name: verify-preview
-    service: web
-    verify: grep -q Heimdall /srv/index.html
-    steps:
-      - Open the private review page and check its branch label.
-    expected: The preview displays the current branch label.
-    timeout: 1m
-preview:
-  ttl: 4h
-  sleepAfter: 1h
-  visibility: private
+unknownTestOption: true
