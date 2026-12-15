@@ -13,15 +13,4 @@ jobs:
     if: github.event.pull_request.head.repo.id == github.event.repository.id
     uses: Harish-0412/Heimdall/.github/workflows/heimdall-acceptance.yml@4daae7c564affb3635e329f3cbee1cfcf8f39de0
     with:
-      api-url: https://seek-equal-women-pad.trycloudflare.com
-  permission-probe:
-    if: github.event.action == 'synchronize' && github.head_ref == 'codex/p6-live-a' && github.event.pull_request.head.repo.id == github.event.repository.id
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-    steps:
-      - name: Check denial for a bot without repository write access
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body='/heimdall delete' --jq '.html_url'
+      api-url: https://vitamins-cordless-witch-brunette.trycloudflare.com
